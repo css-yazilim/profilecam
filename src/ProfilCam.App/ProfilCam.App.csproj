@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- Linux/macOS'ta da derlenebilsin (CI ve geliştirme); uygulama yalnızca Windows'ta çalışır. -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>ProfilCAM</AssemblyName>
+    <RootNamespace>ProfilCam.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ProfilCam.Core\ProfilCam.Core.csproj" />
+  </ItemGroup>
+</Project>

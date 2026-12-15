@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Test postu: ara formatı (olay akışı JSON) okuyup Fanuc G-code yazar.
+       Yalnızca ProfilCam.Interchange'e bağlıdır; CAM çekirdeğini bilmez. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>profilcam-post-test</AssemblyName>
+    <RootNamespace>ProfilCam.Post.Test</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ProfilCam.Interchange\ProfilCam.Interchange.csproj" />
+  </ItemGroup>
+</Project>

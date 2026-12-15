@@ -1,0 +1,3 @@
+* text=auto
+*.nc text eol=lf
+*.json text eol=lf
