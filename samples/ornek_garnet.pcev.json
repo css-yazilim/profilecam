@@ -1,0 +1,557 @@
+{
+  "format": "profilcam.events",
+  "version": "1.1",
+  "generator": {
+    "name": "ProfilCAM",
+    "version": "0.1.0",
+    "createdUtc": "2026-12-15T00:00:00+00:00"
+  },
+  "machine": {
+    "id": "garnet-5x",
+    "name": "Garnet 5 eksen, motorlu mengene",
+    "controller": "fanuc"
+  },
+  "tools": [
+    {
+      "no": 4,
+      "name": "Endmill cutter 6.5 mm",
+      "kind": "endMill",
+      "diameter": 6.5,
+      "length": 117,
+      "lengthOffsetNo": 4
+    },
+    {
+      "no": 6,
+      "name": "testere 200mm",
+      "kind": "saw",
+      "diameter": 200,
+      "length": 0,
+      "lengthOffsetNo": 6
+    }
+  ],
+  "events": [
+    {
+      "type": "programStart",
+      "jobNo": "1",
+      "jobName": "Örnek Garnet",
+      "description": "ornek_garnet.nc ile karşılaştırma için",
+      "programType": "singlePart",
+      "barLength": 6000,
+      "params": {
+        "clamp.closeMBase": "100",
+        "clamp.firstVar": "101",
+        "clamp.macro": "9003",
+        "clamp.openMBase": "110",
+        "clamp.resetVars": "11,12,13,14",
+        "park.a": "0",
+        "park.x": "2200",
+        "park.y": "200",
+        "pivotLength": "139.47",
+        "program.no": "0001",
+        "safeZ.mill": "320.5",
+        "safeZ.saw": "380.25",
+        "stopper.left": "M21",
+        "stopper.right": "M23"
+      }
+    },
+    {
+      "type": "barStart",
+      "barIndex": 0,
+      "profileId": "P60x60",
+      "profileName": "Kutu 60x60",
+      "length": 6000,
+      "width": 60,
+      "height": 60
+    },
+    {
+      "type": "toolChange",
+      "toolNo": 4
+    },
+    {
+      "type": "clampSetup",
+      "clamps": [
+        {
+          "no": 1,
+          "x": 60
+        },
+        {
+          "no": 2,
+          "x": 422
+        },
+        {
+          "no": 3,
+          "x": 6290
+        },
+        {
+          "no": 4,
+          "x": 6610
+        },
+        {
+          "no": 5,
+          "x": 6930
+        },
+        {
+          "no": 6,
+          "x": 7250
+        },
+        {
+          "no": 7,
+          "x": 7570
+        },
+        {
+          "no": 8,
+          "x": 7890
+        }
+      ]
+    },
+    {
+      "type": "loadPart",
+      "stopperLeft": true,
+      "stopperRight": true
+    },
+    {
+      "type": "partStart",
+      "partIndex": 0,
+      "partNo": "1",
+      "partName": "Parça 1",
+      "length": 1000,
+      "startX": 5
+    },
+    {
+      "type": "spindle",
+      "on": true,
+      "rpm": 6000,
+      "direction": "cw"
+    },
+    {
+      "type": "sideChange",
+      "face": "front",
+      "a": -90,
+      "c": -180,
+      "origin": {
+        "x": 5,
+        "y": 0,
+        "z": 60
+      },
+      "lengthOffsetNo": 4
+    },
+    {
+      "type": "operationStart",
+      "operationId": "D1",
+      "kind": "hole",
+      "name": "Ön delik"
+    },
+    {
+      "type": "coolant",
+      "on": true
+    },
+    {
+      "type": "rapid",
+      "to": {
+        "x": 200,
+        "y": 21,
+        "z": 10
+      }
+    },
+    {
+      "type": "feed",
+      "to": {
+        "x": 200,
+        "y": 21,
+        "z": -12
+      },
+      "feed": 400
+    },
+    {
+      "type": "feed",
+      "to": {
+        "x": 201,
+        "y": 21,
+        "z": -12
+      },
+      "feed": 800
+    },
+    {
+      "type": "arc",
+      "to": {
+        "x": 199,
+        "y": 21,
+        "z": -12
+      },
+      "center": {
+        "x": 200,
+        "y": 21,
+        "z": -12
+      },
+      "radius": 1,
+      "clockwise": true,
+      "feed": 800
+    },
+    {
+      "type": "arc",
+      "to": {
+        "x": 201,
+        "y": 21,
+        "z": -12
+      },
+      "center": {
+        "x": 200,
+        "y": 21,
+        "z": -12
+      },
+      "radius": 1,
+      "clockwise": true,
+      "feed": 800
+    },
+    {
+      "type": "feed",
+      "to": {
+        "x": 200,
+        "y": 21,
+        "z": -12
+      },
+      "feed": 800
+    },
+    {
+      "type": "rapid",
+      "to": {
+        "x": 200,
+        "y": 21,
+        "z": 10
+      }
+    },
+    {
+      "type": "coolant",
+      "on": false
+    },
+    {
+      "type": "operationEnd",
+      "operationId": "D1"
+    },
+    {
+      "type": "sideChange",
+      "face": "top",
+      "a": 0,
+      "c": 0,
+      "origin": {
+        "x": 5,
+        "y": 0,
+        "z": 60
+      },
+      "lengthOffsetNo": 4
+    },
+    {
+      "type": "operationStart",
+      "operationId": "D2",
+      "kind": "hole",
+      "name": "Üst delik"
+    },
+    {
+      "type": "coolant",
+      "on": true
+    },
+    {
+      "type": "rapid",
+      "to": {
+        "x": 500,
+        "y": 21,
+        "z": 10
+      }
+    },
+    {
+      "type": "feed",
+      "to": {
+        "x": 500,
+        "y": 21,
+        "z": -12
+      },
+      "feed": 400
+    },
+    {
+      "type": "feed",
+      "to": {
+        "x": 501,
+        "y": 21,
+        "z": -12
+      },
+      "feed": 800
+    },
+    {
+      "type": "arc",
+      "to": {
+        "x": 499,
+        "y": 21,
+        "z": -12
+      },
+      "center": {
+        "x": 500,
+        "y": 21,
+        "z": -12
+      },
+      "radius": 1,
+      "clockwise": true,
+      "feed": 800
+    },
+    {
+      "type": "arc",
+      "to": {
+        "x": 501,
+        "y": 21,
+        "z": -12
+      },
+      "center": {
+        "x": 500,
+        "y": 21,
+        "z": -12
+      },
+      "radius": 1,
+      "clockwise": true,
+      "feed": 800
+    },
+    {
+      "type": "feed",
+      "to": {
+        "x": 500,
+        "y": 21,
+        "z": -12
+      },
+      "feed": 800
+    },
+    {
+      "type": "rapid",
+      "to": {
+        "x": 500,
+        "y": 21,
+        "z": 10
+      }
+    },
+    {
+      "type": "coolant",
+      "on": false
+    },
+    {
+      "type": "operationEnd",
+      "operationId": "D2"
+    },
+    {
+      "type": "sideChange",
+      "face": "back",
+      "a": 90,
+      "c": -180,
+      "origin": {
+        "x": 5,
+        "y": 60,
+        "z": 60
+      },
+      "lengthOffsetNo": 4
+    },
+    {
+      "type": "operationStart",
+      "operationId": "D3",
+      "kind": "hole",
+      "name": "Arka delik"
+    },
+    {
+      "type": "coolant",
+      "on": true
+    },
+    {
+      "type": "rapid",
+      "to": {
+        "x": 600,
+        "y": -19,
+        "z": 10
+      }
+    },
+    {
+      "type": "feed",
+      "to": {
+        "x": 600,
+        "y": -19,
+        "z": -12
+      },
+      "feed": 400
+    },
+    {
+      "type": "feed",
+      "to": {
+        "x": 601,
+        "y": -19,
+        "z": -12
+      },
+      "feed": 800
+    },
+    {
+      "type": "arc",
+      "to": {
+        "x": 599,
+        "y": -19,
+        "z": -12
+      },
+      "center": {
+        "x": 600,
+        "y": -19,
+        "z": -12
+      },
+      "radius": 1,
+      "clockwise": true,
+      "feed": 800
+    },
+    {
+      "type": "arc",
+      "to": {
+        "x": 601,
+        "y": -19,
+        "z": -12
+      },
+      "center": {
+        "x": 600,
+        "y": -19,
+        "z": -12
+      },
+      "radius": 1,
+      "clockwise": true,
+      "feed": 800
+    },
+    {
+      "type": "feed",
+      "to": {
+        "x": 600,
+        "y": -19,
+        "z": -12
+      },
+      "feed": 800
+    },
+    {
+      "type": "rapid",
+      "to": {
+        "x": 600,
+        "y": -19,
+        "z": 10
+      }
+    },
+    {
+      "type": "coolant",
+      "on": false
+    },
+    {
+      "type": "operationEnd",
+      "operationId": "D3"
+    },
+    {
+      "type": "spindle",
+      "on": false,
+      "rpm": 0,
+      "direction": "cw"
+    },
+    {
+      "type": "toolChange",
+      "toolNo": 6
+    },
+    {
+      "type": "spindle",
+      "on": true,
+      "rpm": 4000,
+      "direction": "cw"
+    },
+    {
+      "type": "sideChange",
+      "face": "head",
+      "a": 90,
+      "c": 90,
+      "origin": {
+        "x": 5,
+        "y": 0,
+        "z": -3
+      },
+      "lengthOffsetNo": 6
+    },
+    {
+      "type": "operationStart",
+      "operationId": "K1",
+      "kind": "sawCut",
+      "name": "Baş kesim"
+    },
+    {
+      "type": "coolant",
+      "on": true
+    },
+    {
+      "type": "sawCut",
+      "end": "head",
+      "cutX": 5,
+      "approachY": 173,
+      "plungeY": 100,
+      "cutLength": -60,
+      "plungeFeed": 200,
+      "cutFeed": 200,
+      "retractFeed": 600
+    },
+    {
+      "type": "coolant",
+      "on": false
+    },
+    {
+      "type": "operationEnd",
+      "operationId": "K1"
+    },
+    {
+      "type": "sideChange",
+      "face": "tail",
+      "a": 90,
+      "c": -90,
+      "origin": {
+        "x": 1005,
+        "y": 60,
+        "z": -3
+      },
+      "lengthOffsetNo": 6
+    },
+    {
+      "type": "operationStart",
+      "operationId": "K2",
+      "kind": "sawCut",
+      "name": "Son kesim"
+    },
+    {
+      "type": "coolant",
+      "on": true
+    },
+    {
+      "type": "sawCut",
+      "end": "tail",
+      "cutX": 1005,
+      "approachY": 173,
+      "plungeY": 100,
+      "cutLength": -60,
+      "plungeFeed": 200,
+      "cutFeed": 200,
+      "retractFeed": 600
+    },
+    {
+      "type": "coolant",
+      "on": false
+    },
+    {
+      "type": "operationEnd",
+      "operationId": "K2"
+    },
+    {
+      "type": "partEnd",
+      "partIndex": 0
+    },
+    {
+      "type": "spindle",
+      "on": false,
+      "rpm": 0,
+      "direction": "cw"
+    },
+    {
+      "type": "barEnd",
+      "barIndex": 0
+    },
+    {
+      "type": "programEnd"
+    }
+  ]
+}

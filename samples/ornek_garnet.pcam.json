@@ -1,0 +1,233 @@
+{
+  "format": "profilcam.project",
+  "version": "1.0",
+  "project": {
+    "machine": {
+      "id": "garnet-5x",
+      "name": "Garnet 5 eksen, motorlu mengene",
+      "controller": "fanuc",
+      "clampCount": 8,
+      "clampMinX": 0,
+      "clampMaxX": 8000,
+      "clampMinSpacing": 300,
+      "faces": {
+        "top": {
+          "a": 0,
+          "c": 0,
+          "originYFactor": 0,
+          "originZFactor": 1
+        },
+        "front": {
+          "a": -90,
+          "c": -180,
+          "originYFactor": 0,
+          "originZFactor": 1
+        },
+        "back": {
+          "a": 90,
+          "c": -180,
+          "originYFactor": 1,
+          "originZFactor": 1
+        },
+        "head": {
+          "a": 90,
+          "c": 90,
+          "originYFactor": 0,
+          "originZFactor": 0
+        },
+        "tail": {
+          "a": 90,
+          "c": -90,
+          "originYFactor": 1,
+          "originZFactor": 0
+        }
+      },
+      "tools": [
+        {
+          "no": 4,
+          "name": "Endmill cutter 6.5 mm",
+          "kind": "endMill",
+          "diameter": 6.5,
+          "length": 117,
+          "lengthOffsetNo": 0,
+          "effectiveLengthOffsetNo": 4
+        },
+        {
+          "no": 6,
+          "name": "testere 200mm",
+          "kind": "saw",
+          "diameter": 200,
+          "length": 0,
+          "lengthOffsetNo": 0,
+          "effectiveLengthOffsetNo": 6
+        }
+      ],
+      "postParams": {
+        "program.no": "0001",
+        "pivotLength": "139.47",
+        "safeZ.mill": "320.5",
+        "safeZ.saw": "380.25",
+        "park.x": "2200",
+        "park.y": "200",
+        "park.a": "0",
+        "clamp.macro": "9003",
+        "clamp.firstVar": "101",
+        "clamp.openMBase": "110",
+        "clamp.closeMBase": "100",
+        "clamp.resetVars": "11,12,13,14",
+        "stopper.left": "M21",
+        "stopper.right": "M23"
+      }
+    },
+    "profiles": [
+      {
+        "id": "P60x60",
+        "name": "Kutu 60x60",
+        "width": 60,
+        "height": 60,
+        "material": "Alüminyum",
+        "outline": []
+      }
+    ],
+    "job": {
+      "no": "1",
+      "name": "Örnek Garnet",
+      "description": "ornek_garnet.nc ile karşılaştırma için",
+      "programType": "singlePart",
+      "bars": [
+        {
+          "profileId": "P60x60",
+          "length": 6000,
+          "parts": [
+            {
+              "no": "1",
+              "name": "Parça 1",
+              "length": 1000,
+              "startX": 5,
+              "operations": [
+                {
+                  "kind": "hole",
+                  "side": "front",
+                  "x": 200,
+                  "y": 21,
+                  "diameter": 8.5,
+                  "depth": 12,
+                  "approachZ": 10,
+                  "plungeFeed": 400,
+                  "feed": 800,
+                  "face": "front",
+                  "kindName": "hole",
+                  "id": "D1",
+                  "name": "Ön delik",
+                  "toolNo": 4,
+                  "rpm": 6000
+                },
+                {
+                  "kind": "hole",
+                  "side": "top",
+                  "x": 500,
+                  "y": 21,
+                  "diameter": 8.5,
+                  "depth": 12,
+                  "approachZ": 10,
+                  "plungeFeed": 400,
+                  "feed": 800,
+                  "face": "top",
+                  "kindName": "hole",
+                  "id": "D2",
+                  "name": "Üst delik",
+                  "toolNo": 4,
+                  "rpm": 6000
+                },
+                {
+                  "kind": "hole",
+                  "side": "back",
+                  "x": 600,
+                  "y": -19,
+                  "diameter": 8.5,
+                  "depth": 12,
+                  "approachZ": 10,
+                  "plungeFeed": 400,
+                  "feed": 800,
+                  "face": "back",
+                  "kindName": "hole",
+                  "id": "D3",
+                  "name": "Arka delik",
+                  "toolNo": 4,
+                  "rpm": 6000
+                },
+                {
+                  "kind": "sawCut",
+                  "end": "head",
+                  "overcut": 3,
+                  "clearance": 10,
+                  "plungeFeed": 200,
+                  "cutFeed": 200,
+                  "retractFeed": 600,
+                  "face": "head",
+                  "kindName": "sawCut",
+                  "id": "K1",
+                  "name": "Baş kesim",
+                  "toolNo": 6,
+                  "rpm": 4000
+                },
+                {
+                  "kind": "sawCut",
+                  "end": "tail",
+                  "overcut": 3,
+                  "clearance": 10,
+                  "plungeFeed": 200,
+                  "cutFeed": 200,
+                  "retractFeed": 600,
+                  "face": "tail",
+                  "kindName": "sawCut",
+                  "id": "K2",
+                  "name": "Son kesim",
+                  "toolNo": 6,
+                  "rpm": 4000
+                }
+              ],
+              "endX": 1005
+            }
+          ],
+          "clamps": [
+            {
+              "no": 1,
+              "x": 60
+            },
+            {
+              "no": 2,
+              "x": 422
+            },
+            {
+              "no": 3,
+              "x": 6290
+            },
+            {
+              "no": 4,
+              "x": 6610
+            },
+            {
+              "no": 5,
+              "x": 6930
+            },
+            {
+              "no": 6,
+              "x": 7250
+            },
+            {
+              "no": 7,
+              "x": 7570
+            },
+            {
+              "no": 8,
+              "x": 7890
+            }
+          ],
+          "stopperLeft": true,
+          "stopperRight": true
+        }
+      ]
+    }
+  }
+}
